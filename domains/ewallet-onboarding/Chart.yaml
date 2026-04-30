@@ -1,0 +1,20 @@
+apiVersion: v2
+name: ewallet-onboarding
+type: application
+version: 1.0.0
+
+dependencies:
+  - name: ewallet-http-service
+    version: "1.0.0"
+    alias: customer-maintenance
+    repository: "file://../../charts/ewallet-http-service"
+
+  - name: ewallet-http-service
+    version: "1.0.0"
+    alias: account-maintenance
+    repository: "file://../../charts/ewallet-http-service"
+
+  - name: ewallet-http-service
+    version: "1.0.0"
+    alias: authorization-maintenance
+    repository: "file://../../charts/ewallet-http-service"

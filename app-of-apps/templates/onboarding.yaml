@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ewallet-onboarding
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: {{ .Values.registry }}
+      chart: {{ .Values.apps.onboarding.chart }}
+      targetRevision: {{ .Values.apps.onboarding.version }}
+      helm:
+        releaseName: ewallet-onboarding
+        valueFiles:
+          - $values/{{ .Values.valuesPath }}/ewallet-onboarding/values.yaml
+        {{- $merged := mergeOverwrite (deepCopy (.Values.defaults | default dict)) (.Values.apps.onboarding.values | default dict) }}
+        {{- if $merged }}
+        values: |
+{{ $merged | toYaml | indent 10 }}
+        {{- end }}
+    - repoURL: {{ .Values.repoURL }}
+      targetRevision: {{ .Values.targetRevision }}
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ .Values.namespace }}
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

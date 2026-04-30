@@ -1,0 +1,20 @@
+# image.repository set here — never changes
+# image.tag is empty — written by CI pipeline into gitops values file
+
+customer-maintenance:
+  image:
+    repository: public.ecr.aws/nginx/nginx
+    tag: ""
+  replicaCount: 1
+
+account-maintenance:
+  image:
+    repository: public.ecr.aws/nginx/nginx
+    tag: ""
+  replicaCount: 1
+
+authorization-maintenance:
+  image:
+    repository: public.ecr.aws/nginx/nginx
+    tag: ""
+  replicaCount: 1

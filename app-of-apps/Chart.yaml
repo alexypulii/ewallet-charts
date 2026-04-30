@@ -1,0 +1,4 @@
+apiVersion: v2
+name: ewallet-app-of-apps
+type: application
+version: 1.0.0
